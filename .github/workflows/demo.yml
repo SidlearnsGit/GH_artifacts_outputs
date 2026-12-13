@@ -45,12 +45,13 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Jobuotputs utilization
-        run: echo "${{needs.build.outputs.script_file}}"
+      
       - name: downloading artifacts
         uses: actions/download-artifact@v4
         with: 
           name: artifacts-files
+      - name: Jobuotputs utilization
+        run: echo "${{needs.build.outputs.script_file}}"
       - name: output
         run: ls 
       - name: Deploy
