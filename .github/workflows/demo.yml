@@ -20,6 +20,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    outputs: 
+        script-file: {{steps.utilize.outputs.some_file}}
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -29,6 +31,9 @@ jobs:
         run: npm install
       - name: Build website
         run: npm run build
+      - name: Joboutputs example
+        id: utilize
+        run: find destination-files/*.json -type f -execdir echo 'some_file={} >> 'GITHUB_OUTPUT' ';'
       - name: artifacts
         uses: actions/upload-artifact@v4
         with: 
@@ -40,6 +45,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Jobuotputs utilization
+        run: echo "${{needs.build.outputs.script_file}}"
       - name: downloading artifacts
         uses: actions/download-artifact@v4
         with: 
