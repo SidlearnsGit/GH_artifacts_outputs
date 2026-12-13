@@ -33,7 +33,7 @@ jobs:
         run: npm run build
       - name: Joboutputs example
         id: utilize
-        run: find dist/assets/*.js -type f -execdir echo 'some_file={} >> 'GITHUB_OUTPUT' ';'
+        run: find dist/assets/*.js -type f -execdir echo 'some_file={} >> 'GITHUB_OUTPUT'' ';'
       - name: artifacts
         uses: actions/upload-artifact@v4
         with: 
